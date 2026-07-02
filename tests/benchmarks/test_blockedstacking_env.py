@@ -78,7 +78,6 @@ def test_parallel_blocked_stacking():
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
 def test_parallel_blocked_stacking_tensor():
     """Test MultiEnvWrapper with torch tensor support."""
-
     # Create environment factory function
     register_all_environments()
 

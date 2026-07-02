@@ -205,7 +205,6 @@ def test_input_graph_construction():
 
 def test_predicate_net_optimizer():
     """Test neural network setup and optimizer configuration for predicate learning."""
-
     # Test basic MLP architecture
     input_dim = 10
     basic_archi = {
@@ -285,7 +284,6 @@ def test_predicate_net_optimizer():
 
 def test_simplified_training_pipeline():
     """Test the simplified training pipeline with OperatorTransitionDataset."""
-
     # Create synthetic training data
     num_samples = 128  # Total number of samples across all datasets
     input_dim = 10

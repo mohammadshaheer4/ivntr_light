@@ -16,7 +16,7 @@ from skill_refactor.utils.ttmp import TaskThenMotionPlanner
 
 
 class PureTAMPApproach(BaseApproach):
-    """Pure RL approach that doesn't use TAMP structure."""
+    """Approach that uses a task-then-motion planner (no RL) to act."""
 
     def __init__(
         self,

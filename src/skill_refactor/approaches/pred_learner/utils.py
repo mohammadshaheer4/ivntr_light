@@ -42,7 +42,6 @@ def operator_to_ae_vector(
     Returns:
         Dictionary mapping predicates to their AE vectors and variable bindings
     """
-
     # Step 1: Find all unique predicate instances (predicate + variable binding combinations)
     predicate_instances = {}  # Maps (predicate, var_bind_tuple) -> unique_predicate
     predicate_counter = {}  # Maps base predicate -> count for naming

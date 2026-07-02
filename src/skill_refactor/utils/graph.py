@@ -226,6 +226,7 @@ class PlanningGraph:
 
         def enumerate_paths() -> Generator[list[PlanningGraphEdge], None, None]:
             """Depth-first backtracking over predecessor graph."""
+
             # We may have multiple distinct terminal states (different path signatures)
 
             def backtrack(

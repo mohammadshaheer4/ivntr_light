@@ -935,7 +935,7 @@ class BlockedStackingPerceiver(Perceiver):
                 )
         obj_position_stacked = torch.stack(
             obj_positions, dim=1
-        )  # shape (B, num_pairs, 2, 3)
+        )  # shape (B, num_pairs, 2, 2)
         obj1_shapes_stacked = torch.stack(obj1_shapes, dim=1)  # shape (B, num_pairs, 2)
         obj2_shapes_stacked = torch.stack(obj2_shapes, dim=1)  # shape (B, num_pairs, 2)
         distance_x = torch.abs(

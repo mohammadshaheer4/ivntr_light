@@ -213,7 +213,8 @@ def test_operator_to_ae_vector_no_effects() -> None:
 
 
 def test_predicate_splitting_example() -> None:
-    """Test the exact example from the problem description: On1 [1,0] var[0,1], On2 [0,1] var[1,2]."""
+    """Test the exact example from the problem description: On1 [1,0] var[0,1], On2
+    [0,1] var[1,2]."""
     # Create types
     entity_type = Type("entity")
 

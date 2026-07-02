@@ -1,5 +1,6 @@
-"""Pipeline builder for different training and evaluation strategies. This module
-contains the pipeline builders for different training and evaluation strategies.
+"""Pipeline builder for different training and evaluation strategies.
+
+This module contains the pipeline builders for different training and evaluation strategies.
 
 Currently, it supports:
 - pure TAMP

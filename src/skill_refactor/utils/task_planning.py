@@ -437,9 +437,10 @@ def task_plan(
     max_skeletons_optimized: int,
     use_visited_state_set: bool = False,
 ) -> Iterator[Tuple[List[GroundOperator], List[Set[GroundAtom]], dict]]:
-    """Run only the task planning portion of SeSamE. A* search is run, and skeletons
-    that achieve the goal symbolically are yielded. Specifically, yields a tuple of
-    (skeleton, atoms sequence, metrics dictionary).
+    """Run only the task planning portion of SeSamE.
+
+    A* search is run, and skeletons that achieve the goal symbolically are yielded.
+    Specifically, yields a tuple of (skeleton, atoms sequence, metrics dictionary).
 
     This method is NOT used by SeSamE, but is instead provided as a convenient wrapper
     around _skeleton_generator below (which IS used by SeSamE) that takes in only the
@@ -486,8 +487,9 @@ def _skeleton_generator(
     max_skeletons_optimized: int,
     use_visited_state_set: bool = False,
 ) -> Iterator[Tuple[List[GroundOperator], List[Set[GroundAtom]]]]:
-    """A* search over skeletons (sequences of ground operators). Iterates over pairs of
-    (skeleton, atoms sequence).
+    """A* search over skeletons (sequences of ground operators).
+
+    Iterates over pairs of (skeleton, atoms sequence).
 
     Note that we can't use utils.run_astar() here because we want to yield multiple
     skeletons, whereas that utility method returns only a single solution. Furthermore,

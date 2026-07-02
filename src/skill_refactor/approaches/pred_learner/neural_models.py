@@ -138,7 +138,6 @@ class PoseMLP(nn.Module):
         Returns:
             Output tensor of shape (batch_size, 1)
         """
-
         # Compute relative translation
         n_input = input_tensor.shape[1]
         b = input_tensor.shape[0]
@@ -185,7 +184,6 @@ class PoseGT(nn.Module):
         Returns:
             Output tensor of shape (batch_size, 1)
         """
-
         # Compute relative translation
         n_input = input_tensor.shape[1]
         b = input_tensor.shape[0]
@@ -255,7 +253,6 @@ class PoseGT2D(nn.Module):
         Returns:
             Output tensor of shape (batch_size, 1)
         """
-
         # Compute relative translation
         n_input = input_tensor.shape[1]
         b = input_tensor.shape[0]
@@ -291,7 +288,6 @@ def setup_predicate_net(
     Returns:
         Configured neural network model
     """
-
     layer_size = int(archi.get("layer_size", 64))
     init_fn = get_init_fn(str(archi.get("initializer", "kaiming")))
     assert (
@@ -499,8 +495,9 @@ def create_terminal_neural_predicate_interpreter(
     cls_threshold: float,
     device: torch.device,
 ) -> Callable[[Tensor, List[Sequence[Object]]], Tensor]:
-    """Create a neural predicate interpreter function from a trained model. This is
-    specifically for terminal predicates.
+    """Create a neural predicate interpreter function from a trained model.
+
+    This is specifically for terminal predicates.
 
     Args:
         model: Trained neural network model

@@ -84,7 +84,7 @@ def download_file_from_google_drive(
 
     try:
         # Use gdown to download the file (handles large files automatically)
-        gdown.download(url, str(destination), quiet=not verbose, fuzzy=True)
+        gdown.download(url, str(destination), quiet=not verbose)
 
         if verbose and destination.exists():
             size_mb = destination.stat().st_size / (1024 * 1024)

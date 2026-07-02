@@ -10,7 +10,12 @@ from skill_refactor.args import reset_config
 from skill_refactor.benchmarks.blocked_stacking.blocked_stacking import (
     BlockedStackingRLTAMPSystem,
 )
+from skill_refactor.benchmarks.obstruction_2d.obstruction_2d import (
+    Obstruction2DRLTAMPSystem,
+)
 from skill_refactor.settings import CFG
+
+register_all_environments()
 
 
 def test_blocked_stacking_planner_data_collection():
@@ -19,12 +24,11 @@ def test_blocked_stacking_planner_data_collection():
         "num_envs": 1,
         "debug_env": False,
         "max_env_steps": 240,
-        "num_train_episodes_planner": 1,  # Change to 200 for actual training
+        "num_train_episodes_planner": 200,  # Change to 200 for actual training
         "log_file": "bstacking_collect1.log",
         "control_mode": "pd_joint_delta_pos",
         "loglevel": logging.INFO,
     }
-    register_all_environments()
     reset_config(test_config)
     # Set up logging
     handlers: List[logging.Handler] = [logging.StreamHandler()]
@@ -45,4 +49,37 @@ def test_blocked_stacking_planner_data_collection():
     envs = tamp_system.env
     train_data = approach.collect_data(envs)
     envs.close()
-    train_data.save(Path("training_data/scenario_1"))
+    train_data.save(Path("training_data/blocked_stacking/scenario_1"))
+
+def test_obstruction_2d_planner_data_collection():
+    """Test Data collection in Obstruction2D environment."""
+    test_config = {
+        "num_envs": 1,
+        "debug_env": False,
+        "max_env_steps": 240,
+        "num_train_episodes_planner": 200,  # Change to 200 for actual training
+        "log_file": "bstacking_collect1.log",
+        "control_mode": "pd_joint_delta_pos",
+        "loglevel": logging.INFO,
+    }
+    reset_config(test_config)
+    # Set up logging
+    handlers: List[logging.Handler] = [logging.StreamHandler()]
+    if CFG.log_file:
+        handlers.append(logging.FileHandler(CFG.log_file, mode="w"))
+    logging.basicConfig(
+        level=CFG.loglevel, format="%(message)s", handlers=handlers, force=True
+    )
+    logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
+    if CFG.log_file:
+        logging.info(f"Logging to {CFG.log_file}")
+
+    tamp_system = Obstruction2DRLTAMPSystem.create_default(
+        render_mode="rgb_array", seed=42
+    )
+    approach = PureTAMPApproach(tamp_system, seed=CFG.seed)
+
+    envs = tamp_system.env
+    train_data = approach.collect_data(envs)
+    envs.close()
+    train_data.save(Path("training_data/obstruction_2d/scenario_1"))

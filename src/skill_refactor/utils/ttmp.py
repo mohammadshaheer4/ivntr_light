@@ -1,6 +1,8 @@
-"""Planning interface. Borrowed from Tom's task_then_motion_planning. The key difference
-here is that the step function here accepts a batched observation and returns a batched
-action, allowing for parallel execution of multiple environments.
+"""Planning interface.
+
+Borrowed from Tom's task_then_motion_planning. The key difference here is that the step
+function here accepts a batched observation and returns a batched action, allowing for
+parallel execution of multiple environments.
 
 Right now we assume that the plans for different environments are homogeneous at high-
 level, i.e., the single task plan applies to all environments. And skill execution is

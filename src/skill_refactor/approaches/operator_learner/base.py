@@ -58,7 +58,6 @@ class BaseSTRIPSLearner(abc.ABC):
         training data, and then filter out operators without enough data. We check
         harmlessness first because filtering may break it.
         """
-
         learned_opdata = self._learn(given_operators)
         # For now, assume we don't do harmless checks/pruning.
         return learned_opdata
